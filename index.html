@@ -3384,7 +3384,7 @@ textarea.fq-i{resize:vertical;min-height:84px}
 #flsNewVer button{background:#FFC600;color:#101828;border:none;border-radius:20px;padding:8px 16px;font-weight:800;cursor:pointer;font-family:inherit}
 </style>
 <script>
-window.__FLS_BUILD='1797523011670';
+window.__FLS_BUILD='1797655213023';
 (function(){
   function es(){return typeof currentLang!=='undefined'&&currentLang==='es';}
   var G=['linear-gradient(135deg,#008C15,#3ddc54)','linear-gradient(135deg,#d99a00,#ffd23d)','linear-gradient(135deg,#1e4fd1,#6b94ff)','linear-gradient(135deg,#7c3aed,#b18aff)','linear-gradient(135deg,#dc2626,#ff6b5e)','linear-gradient(135deg,#0e9aa7,#5ee0ea)'];
@@ -4250,6 +4250,41 @@ td.today .dp-c{outline:2px solid rgba(255,198,0,.7);outline-offset:3px;border-ra
 })();
 </script>
 <!-- ===== /FootlongShift display ===== -->
+<!-- ===== FootlongShift nobubble ===== -->
+<style>
+#editorScreen .enw .fls-av{display:none!important}
+#editorScreen .enw:has(.fls-av){grid-template-columns:1fr!important}
+</style>
+<script>
+(function(){
+  /* Send to Phone: html2canvas draws inset box-shadows as big color bars over the shifts.
+     Before the picture is taken, names get a thin color line on the left and shift cells lose the bar. */
+  function parts(s){var out=[],d=0,b='';for(var i=0;i<s.length;i++){var c=s.charAt(i);if(c==='(')d++;else if(c===')')d--;if(c===','&&d===0){out.push(b);b='';}else b+=c;}if(b)out.push(b);return out;}
+  function fix(root){
+    var all=[root].concat(Array.prototype.slice.call(root.querySelectorAll('*')));
+    for(var i=0;i<all.length;i++){
+      var e=all[i],bs=getComputedStyle(e).boxShadow;
+      if(!bs||bs==='none'||bs.indexOf('inset')<0)continue;
+      var keep=[],line=null;
+      parts(bs).forEach(function(p){
+        if(p.indexOf('inset')<0){keep.push(p.trim());return;}
+        var m=p.match(/(rgba?\([^)]*\)|#[0-9a-f]+)\s+(\d+(?:\.\d+)?)px\s+0px\s+0px/i);
+        if(m&&+m[2]>0&&!line)line=[m[2],m[1]];
+      });
+      e.style.boxShadow=keep.length?keep.join(', '):'none';
+      if(line&&!(e.classList&&e.classList.contains('shi')))e.style.borderLeft=line[0]+'px solid '+line[1];
+    }
+  }
+  var _h2c=window.html2canvas;
+  if(typeof _h2c==='function'){
+    window.html2canvas=function(el){
+      try{if(el&&el.querySelectorAll)fix(el);}catch(e){}
+      return _h2c.apply(this,arguments);
+    };
+  }
+})();
+</script>
+<!-- ===== /FootlongShift nobubble ===== -->
 
 </body>
 </html>
